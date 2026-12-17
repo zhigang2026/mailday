@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8fc">
+  <meta name="description" content="每天学 3 个邮件英语新词。从 Gmail 界面到商务写作，听发音、看例句，用随堂小测巩固记忆。">
+  <title>MailDay · 每天 3 个邮件英语新词</title>
+  <link rel="icon" href="./mail.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./words.js"></script>
+  <script defer src="./progress.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <symbol id="book" viewBox="0 0 24 24">
+        <path d="M12 6C9 3.6 5.6 3.6 2 4.5v14c3.6-.9 7-.9 10 1.5 3-2.4 6.4-2.4 10-1.5v-14C18.4 3.6 15 3.6 12 6Zm0 0v14"/>
+      </symbol>
+      <symbol id="history" viewBox="0 0 24 24">
+        <path d="M3.1 10a9 9 0 1 1 1.4 7M3 4v6h6m3-3v5l3 1.7"/>
+      </symbol>
+      <symbol id="library" viewBox="0 0 24 24">
+        <path d="M4 4v16M9 4v16M3 8h7M3 17h7M14 5l4.6-1.2L22 19l-4.5 1zM15 9l4.5-1"/>
+      </symbol>
+      <symbol id="star" viewBox="0 0 24 24">
+        <path d="M11 3.25a1.1 1.1 0 0 1 2 0l2.51 5.06 5.57.81c.92.13 1.29 1.26.62 1.91l-4.04 3.94.96 5.55a1.11 1.11 0 0 1-1.61 1.16L12 19.05l-5.01 2.63a1.11 1.11 0 0 1-1.61-1.16l.96-5.55-4.04-3.94a1.12 1.12 0 0 1 .62-1.91l5.57-.81Z"/>
+      </symbol>
+      <symbol id="gear" viewBox="0 0 24 24">
+        <path d="M10.4 2h3.2l.8 2.3 2.3 1.3 2.5-.46 1.7 2.95-1.63 1.87v4.08l1.63 1.87-1.7 2.95-2.5-.46-2.3 1.3-.8 2.3h-3.2l-.8-2.3-2.3-1.3-2.5.46-1.7-2.95 1.63-1.87V9.96L3.1 8.09l1.7-2.95 2.5.46 2.3-1.3Z"/>
+        <circle cx="12" cy="12" r="3.5"/>
+      </symbol>
+      <symbol id="volume" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-4v14l-5-4H3zM15.8 8.5c1.8 1.8 1.8 5.2 0 7M18.8 5.5c3.6 3.7 3.6 9.3 0 13"/>
+      </symbol>
+      <symbol id="eye" viewBox="0 0 24 24">
+        <path d="M2 12C7 2 17 2 22 12 17 22 7 22 2 12Z"/><circle cx="12" cy="12" r="3"/>
+      </symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+      <symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+      <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+      <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+      <symbol id="bolt" viewBox="0 0 24 24"><path d="m13.6 2-10 12h7.8l-1 8 10-12h-7.8Z"/></symbol>
+    </defs>
+  </svg>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#today" aria-label="MailDay 邮件英语首页"><img src="./mail.svg" width="48" height="44" alt="">MailDay</a>
+      <nav aria-label="学习导航">
+        <a href="#today"><svg class="icon"><use href="#book"/></svg>今日学习</a>
+        <a href="#review"><svg class="icon"><use href="#history"/></svg>复习巩固</a>
+        <a href="#library"><svg class="icon"><use href="#library"/></svg>全部词库</a>
+        <a href="#saved"><svg class="icon"><use href="#star"/></svg>我的收藏</a>
+      </nav>
+      <div class="tools">
+        <span class="streak" title="连续完成每日 3 张词卡的天数">
+          <svg width="23" height="25" viewBox="0 0 24 26" fill="none" aria-hidden="true">
+            <path d="M9 2c.5 4-5 7-6.1 11C.5 20.6 6 25 12 25c8 0 13-9 7-17 0 2-1 3-2.4 4C17 6 13 3 9 2Z" fill="#ff8545" stroke="#ed6524" stroke-width="1.3" stroke-linejoin="round"/>
+            <path d="M12 24.5c-7-.3-5-7-1.7-10.3.4 2 1.2 2.6 2 3C14 15.6 14.2 14 14 13c5 6 2.8 11.2-2 11.5Z" fill="#ffe279"/>
+          </svg>
+          连续<strong id="streak">0</strong>天
+        </span>
+        <button type="button" id="settings" class="icon-btn" aria-label="学习设置" title="学习设置"><svg class="icon"><use href="#gear"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>请允许浏览器运行 JavaScript，以查看每天的词卡和学习进度。</noscript>
+    <div id="warning" role="status" hidden>无法保存到此浏览器。仍可学习，但关闭页面后可能丢失进度。</div>
+    <section id="today-view" aria-labelledby="today-title" hidden>
+      <div class="hero">
+        <img class="hero-art" src="./postbox.svg" alt="" width="720" height="252">
+        <div class="hero-content">
+          <div class="eyebrow"><span id="day-number"></span><span class="rule"></span><time id="date"></time></div>
+          <h1 id="today-title"><span id="daily-action">每天</span> <em>3<svg viewBox="0 0 54 11" aria-hidden="true"><path d="M3 8Q20 1 51 5"/></svg></em> 个邮件英语<span id="daily-type">新词</span></h1>
+          <div class="goal">
+            <div class="goal-row"><span id="progress-label">今日进度</span><span id="count" aria-live="polite"></span></div>
+            <progress aria-labelledby="progress-label" id="progress" max="3" value="0"></progress>
+          </div>
+        </div>
+      </div>
+      <div class="section-heading">
+        <h2>
+          <svg class="cards-icon" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.8" y="5.8" width="15" height="19" rx="2.5" transform="rotate(-14 10 15)" fill="#d3c6ff"/>
+            <g transform="rotate(8 17 14)">
+              <rect x="9" y="3" width="15.5" height="20" rx="2.7" fill="#997af9"/>
+              <path d="M13 11h7.5m-7.5 5h5" stroke="white" stroke-linecap="round"/>
+            </g>
+          </svg>
+          <span id="lesson-title">今日词卡</span>
+        </h2>
+        <button type="button" id="toggle" class="toggle" aria-pressed="false"><svg class="icon"><use href="#eye"/></svg>隐藏释义<span class="switch"></span></button>
+      </div>
+      <div class="card-grid" id="cards"></div>
+      <div id="challenge">
+        <div class="challenge-text">
+          <svg class="quiz-art" viewBox="0 0 66 62" width="60" height="56" stroke="#2d273f" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <g transform="rotate(-10 31 32)">
+              <rect x="11" y="9" width="37" height="47" rx="5" fill="#a48aff"/>
+              <rect x="16" y="14" width="27" height="37" rx="2.4" fill="#fff" stroke-width="2"/>
+              <rect x="22" y="6" width="15" height="11" rx="3" fill="#ffce56"/>
+              <path d="m20 27 2.5 2.5L27 24m-7 12 2.5 2.5L27 33m4-6h7m-7 9h7" stroke-width="2.1"/>
+              <path d="m37 49 1-8 18-18q3-1 6 5L44 46Z" fill="#ffd066"/>
+              <path d="m38 41 6 5m8-19 6 5"/>
+            </g>
+            <path d="M5 9 2 5m10 0V2m40 49 3 4m1-11 5 1"/>
+          </svg>
+          <div><h3 id="quiz-title">随堂小测</h3><p id="quiz-info">3 道选择题，检验一下今天的学习成果。</p></div>
+        </div>
+        <button type="button" class="primary" id="quiz-button">开始小测<svg class="icon"><use href="#next"/></svg></button>
+      </div>
+    </section>
+    <section id="list-view" aria-labelledby="list-title" hidden>
+      <div class="list-head"><h1 id="list-title"></h1><p id="list-info"></p></div>
+      <div class="filters">
+        <label class="search"><svg class="icon"><use href="#search"/></svg><input type="search" placeholder="搜索英文或中文释义" aria-label="查找单词" id="query" maxlength="80"></label>
+        <select id="category" aria-label="按分类筛选"></select>
+        <select id="status" aria-label="按学习状态筛选"></select>
+      </div>
+      <div class="list-summary"><span id="matches" aria-live="polite"></span><button type="button" id="practice" class="primary">复习小测<svg class="icon"><use href="#next"/></svg></button></div>
+      <div id="word-list"></div>
+    </section>
+  </main>
+  <dialog id="modal" aria-labelledby="dialog-title">
+    <div class="dialog-top"><h2 id="dialog-title"></h2><button type="button" aria-label="关闭" class="icon-btn" id="dismiss"><svg class="icon"><use href="#close"/></svg></button></div>
+    <div id="content"></div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
